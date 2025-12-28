@@ -1,0 +1,107 @@
+/* public/css/style.css | Soumil Bansal theme - dashboard upgrade */
+:root{
+  --bg-dark:#0f0f0f;
+  --bg-card:#161616;
+  --accent:#00bfa6;
+  --muted:#9a9a9a;
+  --glass: rgba(255,255,255,0.03);
+  --success:#00ff99;
+  --danger:#ff6b6b;
+  --card-border: rgba(255,255,255,0.04);
+  --shadow: 0 6px 20px rgba(0,0,0,0.6);
+  --radius:12px;
+  --gap:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family: "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial; color:#cfcfcf}
+html,body{height:100%}
+body{background:linear-gradient(180deg,#0b0b0b 0%, #0f0f0f 100%);padding:28px;}
+
+/* header/nav */
+.header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:20px;
+}
+.brand {
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.logo {
+  width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#00e6c2);
+  display:flex;align-items:center;justify-content:center;font-weight:700;color:#021;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+}
+.brand h1{font-size:1.2rem;color:var(--accent);letter-spacing:0.6px}
+.top-actions {display:flex; gap:12px; align-items:center}
+
+/* layout */
+.container { max-width:1200px; margin:0 auto; }
+.controls { display:flex; gap:12px; align-items:center; }
+.btn {
+  background:var(--accent); color:#001; border:none; padding:8px 12px; border-radius:10px; cursor:pointer; font-weight:600;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
+.btn.ghost { background:transparent; border:1px solid rgba(255,255,255,0.03); color:var(--muted) }
+
+/* main grid */
+.grid {
+  display:grid;
+  grid-template-columns: 1fr 360px;
+  gap: var(--gap);
+  margin-top:18px;
+}
+
+/* left column has stacked content */
+.left-col { display:flex; flex-direction:column; gap:var(--gap) }
+.right-col { display:flex; flex-direction:column; gap:var(--gap) }
+
+/* cards */
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid var(--card-border);
+  padding:16px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.header-row { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
+
+.kpi-row { display:flex; gap:12px; flex-wrap:wrap; }
+.kpi {
+  min-width:160px; flex:1; padding:12px; background:var(--glass); border-radius:10px; display:flex; align-items:center; gap:12px;
+  border:1px solid rgba(255,255,255,0.02);
+}
+.kpi .title{font-size:0.9rem;color:var(--muted)}
+.kpi .value{font-size:1.3rem;font-weight:700;color:var(--accent)}
+
+/* stocks list */
+.stocks-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; }
+.stock-card {
+  padding:12px; border-radius:10px; background:linear-gradient(180deg,#0f0f0f,#111); border:1px solid rgba(255,255,255,0.02);
+}
+.stock-card .symbol{ font-weight:700; font-size:1.05rem; color:var(--accent) }
+.stock-card .price{ font-size:1.25rem; margin-top:6px }
+.stock-card .change { font-size:0.9rem; margin-top:6px }
+.spark { height:34px; width:100%; display:block; margin-top:8px; opacity:0.9 }
+
+/* right column */
+.panel { display:flex; flex-direction:column; gap:8px }
+.small { color:var(--muted); font-size:0.9rem; }
+
+/* table for detailed stocks view */
+.table { width:100%; border-collapse:collapse; margin-top:8px; }
+.table th, .table td { padding:10px 8px; text-align:left; border-bottom:1px solid rgba(255,255,255,0.03) }
+.table th { color:var(--muted); font-size:0.85rem; }
+
+/* search / input */
+.input { padding:10px 12px; border-radius:10px; background:#0b0b0b; border:1px solid rgba(255,255,255,0.03); color:var(--text); width:100%; }
+.search-row { display:flex; gap:8px; align-items:center; }
+
+/* responsive */
+@media (max-width:1000px){
+  .grid{ grid-template-columns: 1fr; }
+  .logo { width:48px;height:48px }
+  .right-col{ order:2 }
+}

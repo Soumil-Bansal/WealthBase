@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>WealthBase Dashboard</title>
+  <link rel="stylesheet" href="/public/css/style.css">
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="brand">
+      <div class="logo">WB</div>
+      <div>
+        <h1>WealthBase</h1>
+        <div class="small">Personal trading dashboard</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div class="controls">
+        <a href="/stocks"><button class="btn">Stocks</button></a>
+        <a href="/crypto"><button class="btn">Crypto</button></a>
+        <a href="/chatroom"><button class="btn ghost">Chat</button></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="left-col">
+      <div class="card">
+        <div class="header-row">
+          <div><strong>Market Overview</strong></div>
+          <div><button id="refreshBtn" class="btn">Refresh</button></div>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="title">Stocks</div><div id="k-stocks-count" class="value">—</div></div>
+          <div class="kpi"><div class="title">Cryptocurrencies</div><div id="k-crypto-count" class="value">—</div></div>
+          <div class="kpi"><div class="title">Avg Stock Price</div><div id="k-market-val" class="value">—</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="header-row"><strong>Top Movers</strong><span class="small">Live simulated</span></div>
+        <div id="stocksGrid" class="stocks-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="header-row"><strong>Quick Upload</strong></div>
+        <form method="post" action="/upload" enctype="multipart/form-data">
+          <input type="file" name="fileUpload" accept=".csv,.txt,.pdf" required>
+          <div style="margin-top:8px"><button class="btn" type="submit">Upload</button></div>
+        </form>
+      </div>
+    </div>
+
+    <aside class="right-col">
+      <div class="card panel">
+        <div><strong>Portfolio Snapshot</strong></div>
+        <div class="small" style="margin-top:8px">This is static demo data — connect a backend to show real info.</div>
+        <div style="margin-top:12px">
+          <div class="small">Cash</div><div style="font-weight:700">$12,304</div>
+        </div>
+        <div style="margin-top:8px">
+          <div class="small">Invested</div><div style="font-weight:700">$42,900</div>
+        </div>
+      </div>
+
+      <div class="card panel">
+        <div><strong>Notifications</strong></div>
+        <div class="small" style="margin-top:10px">No new alerts — simulated environment.</div>
+      </div>
+
+      <div class="card panel">
+        <div><strong>Actions</strong></div>
+        <div style="display:flex; gap:8px; margin-top:10px">
+          <a href="/download/report"><button class="btn">Download Report</button></a>
+          <a href="/public/upload.html"><button class="btn ghost">Upload Page</button></a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer style="margin-top:20px; text-align:center; color:var(--muted)">© 2025 WealthBase</footer>
+</div>
+
+<script src="/public/js/dashboard.js"></script>
+</body>
+</html>

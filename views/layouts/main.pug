@@ -1,0 +1,39 @@
+doctype html
+html
+  head
+    meta(charset="utf-8")
+    title WealthBase
+    //- Ensure we point to /public for the CSS
+    link(rel="stylesheet" href="/public/css/style.css")
+  body
+    .container
+      //- The Header Row (Matches crypto.html)
+      .header
+        .brand
+          .logo WB
+          div
+            h1 WealthBase
+            .small Professional Trading Dashboard
+        .top-actions
+          //- Navigation Buttons
+          a(href="/")
+            button.btn.ghost Dashboard
+          a(href="/stocks")
+            button.btn Stocks
+          a(href="/crypto")
+            button.btn Crypto
+          a(href="/upload")
+            button.btn Uploads
+          //- Show Login or Logout based on session
+          if user
+            a(href="/logout")
+              button.btn.ghost Logout
+          else
+            a(href="/login")
+              button.btn.ghost Login
+
+      //- Main Content Injection
+      main.card
+        block content
+
+      footer(style="margin-top:18px; color:var(--muted); text-align:center") © 2025 WealthBase

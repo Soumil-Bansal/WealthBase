@@ -1,0 +1,37 @@
+extends layouts/main
+
+block content
+  //- [NEW] Add Stock Form
+  .card(style="margin-bottom: 20px")
+    h3 Add New Stock
+    form(action="/stocks" method="POST" style="display:flex; gap:10px; align-items:flex-end")
+      div
+        label(for="symbol") Symbol
+        input.input(name="symbol" placeholder="e.g. MSFT" required)
+      div
+        label(for="price") Price
+        input.input(name="price" type="number" step="0.01" placeholder="100.00" required)
+      div
+        label(for="change") Change
+        input.input(name="change" placeholder="e.g. +2.5%" required)
+      div
+        button.btn(type="submit") Add
+
+  .header-row
+    div
+      strong Market Stocks
+      .small Real Database Data
+    div
+      button.btn(onclick="window.location.reload()") Refresh
+
+  //- [EXISTING] Grid Container
+  .stocks-grid(style="margin-top:12px")
+    if stocks && stocks.length
+      each s in stocks
+        .stock-card.card
+          .symbol= s.symbol
+          .price $#{s.price.toFixed(2)}
+          .change(class=s.change.startsWith('+') ? 'up' : 'down')= s.change
+          .spark(data-symbol=s.symbol)
+    else
+      p No stocks available. Add one above!

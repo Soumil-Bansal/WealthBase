@@ -1,0 +1,100 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Stocks | WealthBase</title>
+  <link rel="stylesheet" href="/public/css/style.css">
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="brand"><div class="logo">WB</div><div><h1>Stocks</h1><div class="small">Interactive market view</div></div></div>
+    <div class="top-actions">
+      <a href="/"><button class="btn ghost">Dashboard</button></a>
+    </div>
+  </div>
+
+  <main class="card">
+    <div class="header-row">
+      <div class="search-row" style="flex:1">
+        <input id="q" class="input" placeholder="Search symbol or min price e.g. NVDA or >500">
+      </div>
+      <div style="display:flex; gap:8px">
+        <button id="btnRefresh" class="btn">Refresh</button>
+        <select id="sortBy" class="input" style="width:160px">
+          <option value="symbol">Sort: Symbol</option>
+          <option value="price_desc">Sort: Price (desc)</option>
+          <option value="price_asc">Sort: Price (asc)</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="tableWrap" style="overflow:auto; margin-top:12px">
+      <table class="table" id="stocksTable">
+        <thead>
+          <tr><th>Symbol</th><th>Price</th><th>Change</th><th>Mini</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer style="margin-top:18px; color:var(--muted); text-align:center">© 2025 WealthBase</footer>
+</div>
+
+<script>
+async function loadStocks(){
+  const res = await fetch('/api/stocks');
+  return res.json();
+}
+
+function drawSmallSVG(value){
+  // tiny rectangle-based bar
+  const val = Math.abs(value);
+  const up = value.startsWith('+');
+  const color = up ? '#00ff99' : '#ff6b6b';
+  return `<svg width="120" height="20"><rect x="0" y="2" width="${Math.min(110, 20 + val)}" height="14" rx="3" fill="${color}" /></svg>`;
+}
+
+function renderTable(list){
+  const body = document.querySelector('#stocksTable tbody');
+  body.innerHTML = '';
+  for (const s of list){
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${s.symbol}</td><td>$${s.price}</td><td>${s.change}</td><td>${drawSmallSVG(s.change)}</td>`;
+    body.appendChild(tr);
+  }
+}
+
+function applyFilter(list){
+  const q = (document.getElementById('q').value || '').trim();
+  if (!q) return list;
+  if (q.startsWith('>')) {
+    const num = parseFloat(q.slice(1));
+    return list.filter(x => x.price > num);
+  }
+  return list.filter(x => x.symbol.toLowerCase().includes(q.toLowerCase()));
+}
+
+function applySort(list){
+  const mode = document.getElementById('sortBy').value;
+  if (mode === 'price_desc') return list.sort((a,b)=> b.price - a.price);
+  if (mode === 'price_asc') return list.sort((a,b)=> a.price - b.price);
+  return list.sort((a,b)=> a.symbol.localeCompare(b.symbol));
+}
+
+async function refresh(){
+  const s = await loadStocks();
+  let v = applyFilter(s);
+  v = applySort(v);
+  renderTable(v);
+}
+
+document.getElementById('btnRefresh').addEventListener('click', refresh);
+document.getElementById('q').addEventListener('input', refresh);
+document.getElementById('sortBy').addEventListener('change', refresh);
+
+window.addEventListener('DOMContentLoaded', refresh);
+</script>
+</body>
+</html>

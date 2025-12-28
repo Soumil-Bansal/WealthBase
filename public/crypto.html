@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Crypto | WealthBase</title>
+  <link rel="stylesheet" href="/public/css/style.css">
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="brand"><div class="logo">WB</div><div><h1>Crypto</h1><div class="small">Simulated crypto market</div></div></div>
+    <div class="top-actions"><a href="/"><button class="btn ghost">Dashboard</button></a></div>
+  </div>
+
+  <main class="card">
+    <div class="header-row">
+      <div><input id="q" class="input" placeholder="Search name"></div>
+      <div><button id="btnRefresh" class="btn">Refresh</button></div>
+    </div>
+
+    <div id="cryptoGrid" class="stocks-grid" style="margin-top:12px"></div>
+  </main>
+
+  <footer style="margin-top:18px; color:var(--muted); text-align:center">© 2025 WealthBase</footer>
+</div>
+
+<script>
+async function loadCrypto(){
+  const res = await fetch('/api/crypto'); return res.json();
+}
+function createCard(c){
+  return `<div class="stock-card card"><div class="symbol">${c.name}</div><div class="price">$${c.price}</div><div class="small">${c.change}</div></div>`;
+}
+async function refresh(){
+  const list = await loadCrypto();
+  const q = (document.getElementById('q').value||'').trim().toLowerCase();
+  const filtered = q ? list.filter(x => x.name.toLowerCase().includes(q)) : list;
+  document.getElementById('cryptoGrid').innerHTML = filtered.map(createCard).join('');
+}
+document.getElementById('btnRefresh').addEventListener('click', refresh);
+document.getElementById('q').addEventListener('input', refresh);
+window.addEventListener('DOMContentLoaded', refresh);
+</script>
+</body>
+</html>
